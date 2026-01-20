@@ -5,40 +5,43 @@ import products from "../data/products.js";
 function HomePage() {
   const navigate = useNavigate();
   return (
-    <div>
-      <div className="app-wrapper">
+    <section>
+      <section className="app-wrapper">
         <AppHeader />
-      </div>
-      <div className="product-list">
+      </section>
+      <section className="product-list" aria-label="Product list">
         {products.map((product) => {
           return (
-            <div className="product">
-              <div className="product-preview">
+            <article className="product" key={product.id}>
+              <section className="product-preview" aria-label="Product preview">
                 <img
                   src="https://via.placeholder.com/250/250"
                   alt="some product"
                   width="250"
                   height="250"
                 />
-              </div>
-              <div className="product-detail">
+              </section>
+              <section className="product-detail" aria-label="Product details">
                 <h1>Product name: {product.name} </h1>
                 <h2>Product price: {product.price}</h2>
                 <p>Product description: {product.description} </p>
-                <div className="product-actions">
+                <section
+                  className="product-actions"
+                  aria-label="Product actions"
+                >
                   <button
                     className="view-button"
                     onClick={() => navigate(`/product/view/${product.id}`)}
                   >
                     View
                   </button>
-                </div>
-              </div>
-            </div>
+                </section>
+              </section>
+            </article>
           );
         })}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }
 
